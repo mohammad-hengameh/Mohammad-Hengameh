@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دعوت‌نامهٔ عقد هنگامه و محمد</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@600&family=Vazirmatn:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--mist:#e9f0ee;--paper:#fbfdfc;--pine:#1d4a43;--gold:#a9822f;--rose:#b9646c}
+*{box-sizing:border-box;margin:0}
+body{background:var(--mist);color:var(--pine);font-family:Vazirmatn,Tahoma,sans-serif;text-align:center;min-height:100vh;display:grid;place-items:center;padding:24px 16px;line-height:2}
+button,a.btn{font:700 15px Vazirmatn,Tahoma,sans-serif;cursor:pointer;text-decoration:none}
+#env{width:min(340px,100%);aspect-ratio:3/2;position:relative;border:0;border-radius:6px;background:var(--pine);box-shadow:0 18px 40px #1d4a4340;overflow:hidden;color:var(--paper)}
+#env::before{content:"";position:absolute;inset:0 0 40% 0;background:#275d54;clip-path:polygon(0 0,100% 0,50% 100%)}
+#env i{position:absolute;top:60%;left:50%;translate:-50% -50%;width:66px;height:66px;border-radius:50%;background:var(--gold);font-style:normal;display:grid;place-items:center;font-size:28px}
+#env span{position:absolute;bottom:8px;inset-inline:0}
+#card{display:none;width:min(430px,100%);background:var(--paper);border:2px solid var(--gold);outline:1px solid var(--gold);outline-offset:7px;border-radius:999px 999px 14px 14px;padding:90px 22px 30px;box-shadow:0 20px 50px #1d4a4330}
+.open #env{display:none}
+.open #card{display:block;animation:rise 1s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(60px)}}
+@media(prefers-reduced-motion:reduce){.open #card{animation:none}}
+#photo{width:190px;height:230px;object-fit:cover;border-radius:999px 999px 10px 10px;margin-bottom:12px}
+h1{font:600 34px/2.3 "Noto Nastaliq Urdu",serif;color:var(--gold)}
+h1 b{display:block;color:var(--rose);font-size:22px}
+.date{border-block:1px solid var(--gold);margin:20px 0;padding:10px}
+.date strong{display:block;font-size:22px}
+#count{display:flex;justify-content:center;gap:10px;margin:14px 0 22px}
+#count div{width:68px;background:var(--mist);border-radius:34px 34px 8px 8px;padding:10px 0 4px;font-size:13px}
+#count b{display:block;font-size:24px}
+.btn{display:inline-block;background:var(--pine);color:var(--paper);border:0;border-radius:30px;padding:8px 24px;margin:10px 4px 0}
+body{display:block;padding:0}
+#env{margin:35vh auto 0;display:block}
+#bg{display:none;position:fixed;top:0;left:0;width:100%;height:100vh;height:100lvh;background:center top/cover no-repeat}
+.open #bg{display:block}
+#card{width:min(480px,100%);margin:auto;position:relative;background:none;border:0;outline:0;border-radius:0;box-shadow:none;padding:0}
+#hero{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:0 16px 20px;background:linear-gradient(transparent 55%,#fbfdfce6 82%)}
+#info{background:#fbfdfcee;border:2px solid var(--gold);border-radius:200px 200px 14px 14px;margin:0 10px 20px;padding:60px 20px 30px}
+h1{font-size:28px}
+.heart{position:fixed;bottom:-50px;z-index:2;pointer-events:none;width:38px;height:38px;border-radius:50%;background:#ffffff55;border:1px solid #fff;color:var(--rose);display:grid;place-items:center;animation:float linear forwards}
+@keyframes float{to{transform:translate(30px,-115vh);opacity:0}}
+body{background:#fff}
+#bg{left:50%;translate:-50% 0;width:min(480px,100%);opacity:.5}
+#card{border:2px solid var(--gold);border-radius:200px 200px 14px 14px;margin:12px auto;width:min(460px,calc(100% - 20px));text-shadow:0 0 6px #fff,0 0 3px #fff;font-weight:700}
+#hero{background:none;min-height:calc(100vh - 28px);min-height:calc(100svh - 28px)}
+#info{background:none;border:0;margin:0}
+h1{color:#7a5a14}h1 b{color:#8f3541}
+#count div{background:#ffffffb0}
+.btn{text-shadow:none}
+#err{color:#a11}
+</style>
+</head>
+<body>
+<button id="env" aria-label="باز کردن دعوت‌نامه"><i>♥</i><span>برای باز کردن لمس کنید</span></button>
+
+<div id="bg" role="img" aria-label="عکس عروس و داماد"></div>
+<main id="card">
+  <section id="hero">
+  <p>با مهر و شادمانی شما را به جشن عقدمان دعوت می‌کنیم</p>
+  <h1 id="names"></h1>
+  <small>برای دیدن جزئیات، بالا بکشید</small>
+  </section>
+  <section id="info">
+  <p>حضور گرم شما زینت‌بخش محفل ما خواهد بود.</p>
+  <div class="date"><strong id="date"></strong><span id="time"></span></div>
+  <p>تا آغاز مراسم</p>
+  <div id="count" aria-live="off"></div>
+  <h2 id="venue"></h2>
+  <p id="address"></p>
+  <a class="btn" id="map" target="_blank" rel="noopener">مسیریابی</a>
+  <button class="btn" id="mute">پخش موسیقی</button>
+  <p id="err"></p>
+  <audio id="music" preload="auto"></audio>
+  </section>
+</main>
+
+<script>
+// ───── تنظیمات: فقط همین قسمت را ویرایش کنید ─────
+const CONFIG = {
+  bride: "هنگامه اشتری",
+  groom: "محمد مهدوی",
+  dateText: "چهارشنبه ۲ دی ۱۴۰۵",
+  timeText: "ساعت ۱۸:۳۰",
+  target: "2026-12-23T18:30:00+03:30",
+  venue: "سالن عقد اریکه بهشت",
+  address: "بزرگراه سلیمانی، خیابان دمیرچی، کوچه شهید طاهر کیانی ثابت",
+  mapLink: "https://nshn.ir/5drbv_LMYxpAv6",
+  photo: "photo.jpg",  // عکس را کنار همین فایل بگذارید
+  music: "music.mp3",  // آهنگ را کنار همین فایل بگذارید
+  musicStart: "0:13",  // از این دقیقه:ثانیه پخش شود
+  musicEnd: "0:57"     // تا اینجا، و دوباره از اول همین تکه
+};
+// ─────────────────────────────────────────────
+const $ = id => document.getElementById(id);
+$("names").innerHTML = `${CONFIG.bride}<b>و</b>${CONFIG.groom}`;
+$("date").textContent = CONFIG.dateText;
+$("time").textContent = CONFIG.timeText;
+$("venue").textContent = CONFIG.venue;
+$("address").textContent = CONFIG.address;
+$("map").href = CONFIG.mapLink || "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(CONFIG.venue + " " + CONFIG.address);
+
+$("bg").style.backgroundImage = `url("${CONFIG.photo}")`;
+
+const music = $("music"), mute = $("mute");
+const sec = t => String(t).split(":").reduce((a, v) => a * 60 + Number(v), 0);
+const start = sec(CONFIG.musicStart), end = sec(CONFIG.musicEnd);
+// تکرار تکهٔ انتخابی با محو شدن نرم در ابتدا و انتها
+setInterval(() => {
+  if (music.paused) return;
+  const t = music.currentTime;
+  if (t >= end || t < start - 1) music.currentTime = start;
+  music.volume = Math.max(0, Math.min(1, (t - start) / 2, (end - t) / 2));
+}, 100);
+music.onended = () => { music.currentTime = start; music.play(); };
+
+function bubble() {
+  if (matchMedia("(prefers-reduced-motion:reduce)").matches) return;
+  const h = document.createElement("span");
+  h.className = "heart"; h.textContent = "♥";
+  h.style.left = Math.random() * 90 + "%";
+  h.style.animationDuration = 6 + Math.random() * 5 + "s";
+  h.onanimationend = () => h.remove();
+  document.body.append(h);
+}
+music.onplay = () => mute.textContent = "قطع موسیقی";
+music.onpause = () => mute.textContent = "پخش موسیقی";
+music.onerror = () => $("err").textContent = "فایل music.mp3 پیدا نشد یا فرمتش MP3 نیست.";
+music.src = CONFIG.music;
+$("env").onclick = () => {
+  document.body.classList.add("open");
+  setInterval(bubble, 800);
+  music.currentTime = start;
+  music.play().catch(() => {});
+};
+mute.onclick = () => {
+  if (music.paused) music.play().catch(() => {});
+  else music.pause();
+};
+
+const fa = n => n.toLocaleString("fa-IR");
+function tick() {
+  const s = Math.max(0, Math.floor((new Date(CONFIG.target) - Date.now()) / 1000));
+  $("count").innerHTML = [["روز", s / 86400], ["ساعت", s / 3600 % 24], ["دقیقه", s / 60 % 60], ["ثانیه", s % 60]]
+    .map(([label, v]) => `<div><b>${fa(Math.floor(v))}</b>${label}</div>`).join("");
+}
+tick();
+setInterval(tick, 1000);
+</script>
+</body>
+</html>
